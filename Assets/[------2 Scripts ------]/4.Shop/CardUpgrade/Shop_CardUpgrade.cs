@@ -17,7 +17,7 @@ public class Shop_CardUpgrade : MonoBehaviour
     [SerializeField] private float cardSpacing = 100f;
     [SerializeField] private float speed = 10f;
 
-    [SerializeField] List<Card> _upgradeAbleCard;
+    [SerializeField] List<CardSnapShot> _upgradeAbleCard;
     [SerializeField] List<CardCardGame_Base> cardInShop;
 
 
@@ -25,7 +25,7 @@ public class Shop_CardUpgrade : MonoBehaviour
     {
         _dm = GameManager.Instance.DeckManager;
         cardInShop = new List<CardCardGame_Base>();
-        _upgradeAbleCard = new List<Card>();
+        _upgradeAbleCard = new List<CardSnapShot>();
 
         upgradeSlot.Init(this);
     }
@@ -49,86 +49,95 @@ public class Shop_CardUpgrade : MonoBehaviour
 
     #region SetUp
     public void GetRandomCardFromDeck()
+    {
+        List<CardSnapShot> unUpgraded = new List<CardSnapShot>();
+        foreach (var card in _dm.deckLists)
         {
-            for (int i = 0; i < randomSelectAmout; i++)
-            {
-                if (_dm.deckLists.Count != 0)
-                {
-                    AddCardToList(_dm);
-                }
-                else
-                {
-                    break;
-                }
-            }
+            if (!card.baseCard.isUpgrade || card.baseCard.upgradedVersion != null)
+                unUpgraded.Add(card);
         }
-    
-        private void AddCardToList(DeckManager dm)
+
+        int randomAmout = randomSelectAmout;
+        if (unUpgraded.Count <= randomSelectAmout)
         {
-            int r = UnityEngine.Random.Range(0, dm.deckLists.Count);
-    
-            ReceiveNewCard(dm.deckLists[r]);
-            dm.RemoveCardFromDeckList(dm.deckLists[r]);
+            randomAmout = unUpgraded.Count;
         }
-    
-        public Card SpawnCards(Card card)
+
+        for (int i = 0; i < randomAmout; i++)
         {
-            // อย่าลืมเปลี่ยนไปใช้ Pool 
-            // hand มี Layout Group อยู่แล้ว ไม่จำเป็นต้องจัดตำแหน่งใหม่
-            GameObject card_ = Instantiate(cardPrefabs[card.cardType], hand.transform);
-    
-            var cardComponent = card_.GetComponent<CardCardGame_Base>();
-            cardComponent.Init(card);
-            cardInShop.Add(cardComponent);
-    
-            var uiComponent = card_.GetComponent<CardCanvas_DragAndDrop>();
-            uiComponent.OnDragEndEvent.AddListener(ReturnCardToHand);
-    
-            return cardComponent.baseCardRef;
+            AddCardToList(unUpgraded);
         }
-    #endregion
-    
-    public void ReceiveNewCard(Card card)
+    }
+
+    private void AddCardToList(List<CardSnapShot> unUpgraded)
+    {
+        int r = UnityEngine.Random.Range(0, unUpgraded.Count);
+
+        ReceiveNewCard(unUpgraded[r]);
+
+        _dm.RemoveCardFromDeckList(unUpgraded[r]);
+        unUpgraded.Remove(unUpgraded[r]);
+    }
+
+    public void ReceiveNewCard(CardSnapShot card)
     {
         _upgradeAbleCard.Add(card);
         SpawnCards(card);
     }
+
+    public CardSnapShot SpawnCards(CardSnapShot card)
+    {
+        // อย่าลืมเปลี่ยนไปใช้ Pool 
+        // hand มี Layout Group อยู่แล้ว ไม่จำเป็นต้องจัดตำแหน่งใหม่
+        GameObject card_ = Instantiate(cardPrefabs[card.baseCard.cardType], hand.transform);
+
+        var cardComponent = card_.GetComponent<CardCardGame_Base>();
+        cardComponent.Init(card);
+        cardInShop.Add(cardComponent);
+
+        var uiComponent = card_.GetComponent<CardCanvas_DragAndDrop>();
+        uiComponent.OnDragEndEvent.AddListener(ReturnCardToHand);
+
+        return cardComponent.snapShotData;
+    }
+    #endregion
+
+
     public void RemoveCardFromList(CardCardGame_Base card)
     {
-        if(cardInShop.Contains(card))
+        if (cardInShop.Contains(card))
         {
-            _upgradeAbleCard.Remove(card.baseCardRef);
+            _upgradeAbleCard.Remove(card.snapShotData);
             cardInShop.Remove(card);
         }
     }
 
     public void ReturnCardToDeck()
     {
-        foreach(var card in _upgradeAbleCard)
+        foreach (var card in _upgradeAbleCard)
         {
             _dm.AddCardToDeckList(card);
         }
 
-        _upgradeAbleCard = new List<Card>();
+        _upgradeAbleCard = new List<CardSnapShot>();
     }
 
     public void ReturnCardToHand(CardCardGame_Base card)
     {
-        if(cardInShop.Contains(card)) return;
+        if (cardInShop.Contains(card)) return;
         cardInShop.Add(card);
-        _upgradeAbleCard.Add(card.baseCardRef);
+        _upgradeAbleCard.Add(card.snapShotData);
 
-        if(upgradeSlot.cardInSlot != null)
-        upgradeSlot.RemoveCardFromSlot();
+        if (upgradeSlot.cardInSlot != null)
+            upgradeSlot.RemoveCardFromSlot();
     }
 
     public void ClearHand()
     {
-        while(cardInShop.Count > 0)
+        while (cardInShop.Count > 0)
         {
             Destroy(cardInShop[0].gameObject);
             cardInShop.RemoveAt(0);
-            Debug.Log("Destroy");
         }
 
         cardInShop = new List<CardCardGame_Base>();
@@ -163,7 +172,7 @@ public class Shop_CardUpgrade : MonoBehaviour
         //กันไม่ให้ snap กลับที่เดิมตอนกำลัง Drag การ์ด
         if (cardInShop[i].gameObject.TryGetComponent(out CardCanvas_DragAndDrop drag))
         {
-            if(drag.isDragging) return;
+            if (drag.isDragging) return;
         }
 
         RectTransform card = cardInShop[i].GetComponent<RectTransform>();

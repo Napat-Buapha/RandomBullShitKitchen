@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine;
+using System.Diagnostics;
 
 public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
 {
@@ -20,7 +21,7 @@ public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
 
 
     #region SetUp
-    public override void Init(Card card)
+    public override void Init(CardSnapShot card)
     {
         base.Init(card);
         ApplyIngredientVisual();
@@ -33,20 +34,37 @@ public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
         ingredientTypeT.text = ingredientVariable.ingredientType.ToString();
     }
 
-    protected override void RecordCardData(Card card)
+    protected override void RecordCardData(CardSnapShot card)
     {
         base.RecordCardData(card);
 
-        if (card is Card_Ingredient ingredientCard)
+        if (card.baseCard is Card_Ingredient ingredientCard)
             ingredientVariable = ingredientCard.ingredientVariable;
     }
     #endregion
 
-    public void ModifiedTastePoint(float amout)
+    public void ModifiedTastePoint(float amout, MathSymbol mathSymbol)
     {
         var tempIngredeintVar = ingredientVariable;
-        tempIngredeintVar.tastePoint += amout;
+
+        switch(mathSymbol)
+        {
+            case MathSymbol.plus:
+            tempIngredeintVar.tastePoint += amout;
+            break;
+            case MathSymbol.minus:
+            tempIngredeintVar.tastePoint -= amout;
+            break;
+            case MathSymbol.multiply:
+            tempIngredeintVar.tastePoint *= amout;
+            break;
+            case MathSymbol.divide:
+            tempIngredeintVar.tastePoint /= amout;
+            break;
+        }
+
         ingredientVariable = tempIngredeintVar;
+        tastePointT.text = ingredientVariable.tastePoint.ToString();
     }
 
 
@@ -73,11 +91,11 @@ public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
         if (GameManager.Instance.currentGameState != GameManager.GameState.CardHolding) return;
         GameManager.Instance.HandsManager.Drop(this);
 
-        if(DetectDropAbleObject())
+        if (DetectDropAbleObject())
         {
             GameManager.Instance.HandsManager.Discard(this);
         }
-        
+
     }
 
     private bool DetectDropAbleObject()

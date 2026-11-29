@@ -16,7 +16,7 @@ public class CardCardGame_Menu : CardCardGame_Base , IPointerInteractAble
     [SerializeField] private TMP_Text menuMultiplierT;
 
 
-    public override void Init(Card card)
+    public override void Init(CardSnapShot card)
     {       
         base.Init(card);
         ApplyKitchenWareVisual();
@@ -57,10 +57,10 @@ public class CardCardGame_Menu : CardCardGame_Base , IPointerInteractAble
         }
     }
 
-    protected override void RecordCardData(Card card)
+    protected override void RecordCardData(CardSnapShot card)
     {
         base.RecordCardData(card);
-        if(card is Card_Menu menuCard)
+        if(card.baseCard is Card_Menu menuCard)
         menuVariable = menuCard.menuVariable;
     }
 

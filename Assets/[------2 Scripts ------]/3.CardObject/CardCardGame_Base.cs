@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class CardCardGame_Base : MonoBehaviour 
 {
     public CardData cardData { get; private set; }
-    public Card baseCardRef { get; private set; }
+    public CardSnapShot snapShotData { get; private set; }
     public UnityEvent<CardCardGame_Base> OnClickEvent { get; private set; }
     protected Collider2D _col;
     [Header("Visual")]
@@ -17,7 +17,7 @@ public class CardCardGame_Base : MonoBehaviour
     [SerializeField ]List<Canvas> childCanvases = new List<Canvas>();
     [SerializeField] protected Image selectedHighlight;
 
-    public virtual void Init(Card card)
+    public virtual void Init(CardSnapShot card)
     {
         OnClickEvent = new UnityEvent<CardCardGame_Base>();
         _col = GetComponent<Collider2D>();
@@ -34,16 +34,16 @@ public class CardCardGame_Base : MonoBehaviour
         OnClickEvent.RemoveAllListeners();   
     }
 
-    protected virtual void RecordCardData(Card card)
+    protected virtual void RecordCardData(CardSnapShot card)
     {
-        baseCardRef = card;
+        snapShotData = card;
         cardData = new()
         {
-            cardName = card.cardName,
-            cardDescription = card.cardDescription,
-            cardImage = card.cardImage,
-            cardType = card.cardType,
-            effects = card.effects,
+            cardName = card.baseCard.cardName,
+            cardDescription = card.baseCard.cardDescription,
+            cardImage = card.baseCard.cardImage,
+            cardType = card.baseCard.cardType,
+            effects = card.baseCard.effects,
         };
     }
 

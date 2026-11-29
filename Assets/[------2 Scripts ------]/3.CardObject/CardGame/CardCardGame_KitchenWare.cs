@@ -12,7 +12,7 @@ public class CardCardGame_KitchenWare : CardCardGame_Base , IPointerInteractAble
     [SerializeField] private TMP_Text ingredientSlotT;
 
 
-    public override void Init(Card card)
+    public override void Init(CardSnapShot card)
     {       
         base.Init(card);
         ApplyKitchenWareVisual();
@@ -23,11 +23,24 @@ public class CardCardGame_KitchenWare : CardCardGame_Base , IPointerInteractAble
         ingredientSlotT.text =  kitchenWareVariable.ingredientSlot.ToString();
     }
 
-    protected override void RecordCardData(Card card)
+    protected override void RecordCardData(CardSnapShot card)
     {
         base.RecordCardData(card);
-        if(card is Card_KitchenWare kitchenwareCard)
+        if(card.baseCard is Card_KitchenWare kitchenwareCard)
         kitchenWareVariable = kitchenwareCard.kitchenWare_Variable;
+    }
+
+    public virtual void ExecuteEffects(Stove stove)
+    {
+        foreach(var effect in cardData.effects)
+        {
+            effect.Init(this);
+            if(effect is Effect_StoveBase stoveBase)
+            {
+                stoveBase.RegisterStoveRefference(stove);
+            }
+            GameManager.Instance.CardEffectManager.AddEffect(effect);
+        }
     }
 
     public void OnClick()
