@@ -21,7 +21,7 @@ public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
 
 
     #region SetUp
-    public override void Init(Card card)
+    public override void Init(CardSnapShot card)
     {
         base.Init(card);
         ApplyIngredientVisual();
@@ -34,11 +34,11 @@ public class CardCardGame_Ingredient : CardCardGame_Base, IPointerInteractAble
         ingredientTypeT.text = ingredientVariable.ingredientType.ToString();
     }
 
-    protected override void RecordCardData(Card card)
+    protected override void RecordCardData(CardSnapShot card)
     {
         base.RecordCardData(card);
 
-        if (card is Card_Ingredient ingredientCard)
+        if (card.baseCard is Card_Ingredient ingredientCard)
             ingredientVariable = ingredientCard.ingredientVariable;
     }
     #endregion

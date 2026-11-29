@@ -17,7 +17,7 @@ public class Shop_CardUpgrade : MonoBehaviour
     [SerializeField] private float cardSpacing = 100f;
     [SerializeField] private float speed = 10f;
 
-    [SerializeField] List<Card> _upgradeAbleCard;
+    [SerializeField] List<CardSnapShot> _upgradeAbleCard;
     [SerializeField] List<CardCardGame_Base> cardInShop;
 
 
@@ -25,7 +25,7 @@ public class Shop_CardUpgrade : MonoBehaviour
     {
         _dm = GameManager.Instance.DeckManager;
         cardInShop = new List<CardCardGame_Base>();
-        _upgradeAbleCard = new List<Card>();
+        _upgradeAbleCard = new List<CardSnapShot>();
 
         upgradeSlot.Init(this);
     }
@@ -50,15 +50,15 @@ public class Shop_CardUpgrade : MonoBehaviour
     #region SetUp
     public void GetRandomCardFromDeck()
     {
-        List<Card> unUpgraded = new List<Card>();
+        List<CardSnapShot> unUpgraded = new List<CardSnapShot>();
         foreach (var card in _dm.deckLists)
         {
-            if(!card.isUpgrade || card.upgradedVersion != null)
-            unUpgraded.Add(card);
+            if (!card.baseCard.isUpgrade || card.baseCard.upgradedVersion != null)
+                unUpgraded.Add(card);
         }
 
         int randomAmout = randomSelectAmout;
-        if(unUpgraded.Count <= randomSelectAmout)
+        if (unUpgraded.Count <= randomSelectAmout)
         {
             randomAmout = unUpgraded.Count;
         }
@@ -69,7 +69,7 @@ public class Shop_CardUpgrade : MonoBehaviour
         }
     }
 
-    private bool AddCardToList(List<Card> unUpgraded)
+    private void AddCardToList(List<CardSnapShot> unUpgraded)
     {
         int r = UnityEngine.Random.Range(0, unUpgraded.Count);
 
@@ -77,15 +77,19 @@ public class Shop_CardUpgrade : MonoBehaviour
 
         _dm.RemoveCardFromDeckList(unUpgraded[r]);
         unUpgraded.Remove(unUpgraded[r]);
-
-        return true;
     }
 
-    public Card SpawnCards(Card card)
+    public void ReceiveNewCard(CardSnapShot card)
+    {
+        _upgradeAbleCard.Add(card);
+        SpawnCards(card);
+    }
+
+    public CardSnapShot SpawnCards(CardSnapShot card)
     {
         // อย่าลืมเปลี่ยนไปใช้ Pool 
         // hand มี Layout Group อยู่แล้ว ไม่จำเป็นต้องจัดตำแหน่งใหม่
-        GameObject card_ = Instantiate(cardPrefabs[card.cardType], hand.transform);
+        GameObject card_ = Instantiate(cardPrefabs[card.baseCard.cardType], hand.transform);
 
         var cardComponent = card_.GetComponent<CardCardGame_Base>();
         cardComponent.Init(card);
@@ -94,20 +98,16 @@ public class Shop_CardUpgrade : MonoBehaviour
         var uiComponent = card_.GetComponent<CardCanvas_DragAndDrop>();
         uiComponent.OnDragEndEvent.AddListener(ReturnCardToHand);
 
-        return cardComponent.baseCardRef;
+        return cardComponent.snapShotData;
     }
     #endregion
 
-    public void ReceiveNewCard(Card card)
-    {
-        _upgradeAbleCard.Add(card);
-        SpawnCards(card);
-    }
+
     public void RemoveCardFromList(CardCardGame_Base card)
     {
         if (cardInShop.Contains(card))
         {
-            _upgradeAbleCard.Remove(card.baseCardRef);
+            _upgradeAbleCard.Remove(card.snapShotData);
             cardInShop.Remove(card);
         }
     }
@@ -119,14 +119,14 @@ public class Shop_CardUpgrade : MonoBehaviour
             _dm.AddCardToDeckList(card);
         }
 
-        _upgradeAbleCard = new List<Card>();
+        _upgradeAbleCard = new List<CardSnapShot>();
     }
 
     public void ReturnCardToHand(CardCardGame_Base card)
     {
         if (cardInShop.Contains(card)) return;
         cardInShop.Add(card);
-        _upgradeAbleCard.Add(card.baseCardRef);
+        _upgradeAbleCard.Add(card.snapShotData);
 
         if (upgradeSlot.cardInSlot != null)
             upgradeSlot.RemoveCardFromSlot();
@@ -138,7 +138,6 @@ public class Shop_CardUpgrade : MonoBehaviour
         {
             Destroy(cardInShop[0].gameObject);
             cardInShop.RemoveAt(0);
-            Debug.Log("Destroy");
         }
 
         cardInShop = new List<CardCardGame_Base>();

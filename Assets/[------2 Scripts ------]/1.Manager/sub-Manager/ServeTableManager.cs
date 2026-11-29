@@ -82,7 +82,11 @@ public class ServeTableManager : MonoBehaviour
 
         var cardComponent = card_.GetComponent<CardCardGame_Menu>();
         cardComponent.ApplyBaseScore(ingredientsScore);
-        cardComponent.Init(card);
+        CardSnapShot snapShot = new CardSnapShot()
+        {
+            baseCard = card,
+        };
+        cardComponent.Init(snapShot);
         MenuCardList.Add(cardComponent);
         UpdateHandVisuals();
 

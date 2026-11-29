@@ -80,13 +80,17 @@ public class Shop_CardShop : MonoBehaviour
         GameObject card_ = Instantiate(cardPrefabs[card.cardType], cardSlot.transform.position, quaternion.identity, cardSlot.transform);
 
         var cardComponent = card_.GetComponent<CardCardGame_Base>();
-        cardComponent.Init(card);
+        CardSnapShot snapShot = new CardSnapShot
+        {
+            baseCard = card,
+        };
+        cardComponent.Init(snapShot);
         cardInShop.Add(cardComponent);
 
         var uiComponent = card_.GetComponent<CardCanvas_Event>();
         uiComponent.OnClickEvent.AddListener(cardSlot.Buy);
 
-        return cardComponent.baseCardRef;
+        return cardComponent.snapShotData.baseCard;
     }
 
     public void ClearShop()

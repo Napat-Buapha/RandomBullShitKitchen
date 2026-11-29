@@ -11,7 +11,7 @@ public class Stove : MonoBehaviour, IDropReceiver
 
     [Header("UI Ref")]
     //Base Card Data Ref
-    Card _baseCardKitchenWareRef;
+    CardSnapShot _baseCardKitchenWareRef;
     public bool isOccupied { get; private set; } = false;
     [SerializeField] SpriteRenderer kitchenWareSpriteRenderer;
     [SerializeField] KitchenWare_Variable kitchenWareVariable;
@@ -130,15 +130,15 @@ public class Stove : MonoBehaviour, IDropReceiver
     private void ThrownInToTrashBin()
     {
         GameManager.Instance.TrashBinManager.Receive(_baseCardKitchenWareRef);
-        foreach (var ingreditnCard in ingredientSlots)
+        foreach (var ingredientCard in ingredientSlots)
         {
-            GameManager.Instance.TrashBinManager.Receive(ingreditnCard.baseCard);
+            GameManager.Instance.TrashBinManager.Receive(ingredientCard.baseSnapShot);
         }
     }
 
     private void ResetStove()
     {
-        _baseCardKitchenWareRef = null;
+        _baseCardKitchenWareRef = new CardSnapShot();
 
         isOccupied = false;
         SetAddButtonState(false);
@@ -163,7 +163,7 @@ public class Stove : MonoBehaviour, IDropReceiver
     {
         if (isOccupied) return false;
 
-        _baseCardKitchenWareRef = kitchenWare.baseCardRef;
+        _baseCardKitchenWareRef = kitchenWare.snapShotData;
         kitchenWareVariable = kitchenWare.kitchenWareVariable;
         ingredientSlots = new IngredientCharacteristics[kitchenWareVariable.ingredientSlot];
         kitchenWareSpriteRenderer.sprite = kitchenWareVariable.kitchenWareActiveSprite;
@@ -218,7 +218,7 @@ public class Stove : MonoBehaviour, IDropReceiver
 
                 ingredientSlots[i] = new IngredientCharacteristics
                 (
-                    ingredient.baseCardRef,
+                    ingredient.snapShotData,
                     ingredient.cardData.cardName,
                     ingredient.ingredientVariable,
                     ingredient.cardData.cardImage
@@ -289,14 +289,14 @@ public class Stove : MonoBehaviour, IDropReceiver
 [System.Serializable]
 public struct IngredientCharacteristics
 {
-    public Card baseCard;
+    public CardSnapShot baseSnapShot;
     public string ingredientName;
     public Ingredient_Variable ingredientVariable;
     public Sprite ingredientSprite;
 
-    public IngredientCharacteristics(Card baseCard, string ingredientName, Ingredient_Variable ingredientVariable, Sprite ingredientSprite)
+    public IngredientCharacteristics(CardSnapShot baseSnapShot, string ingredientName, Ingredient_Variable ingredientVariable, Sprite ingredientSprite)
     {
-        this.baseCard = baseCard;
+        this.baseSnapShot = baseSnapShot;
         this.ingredientName = ingredientName;
         this.ingredientVariable = ingredientVariable;
         this.ingredientSprite = ingredientSprite;

@@ -14,14 +14,14 @@ public class Shop_CardSlot : MonoBehaviour
 
     public void Buy(CardCardGame_Base card)
     {
-        if(!GameManager.Instance.ResourceManager.PayGold(card.baseCardRef.cardPirce))
+        if(!GameManager.Instance.ResourceManager.PayGold(card.snapShotData.baseCard.cardPirce))
         {
             return;
         }
 
         _shop.RemoveCard(card);
         SetSold();
-        GameManager.Instance.DeckManager.AddCardToDeckList(card.baseCardRef);
+        GameManager.Instance.DeckManager.AddCardToDeckList(card.snapShotData.baseCard);
         GameManager.Instance.UiManager.UpdateGoldAmout();
     }
 

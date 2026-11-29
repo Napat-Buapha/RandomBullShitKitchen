@@ -18,7 +18,7 @@ public class Shop_UpgradeSlot : MonoBehaviour, IDropReceiver
     {
         if(cardInSlot == null) return;
 
-        _cu.ReceiveNewCard(cardInSlot.baseCardRef);
+        _cu.ReceiveNewCard(cardInSlot.snapShotData);
         
         Destroy(cardInSlot.gameObject);
         cardInSlot = null;
@@ -33,7 +33,7 @@ public class Shop_UpgradeSlot : MonoBehaviour, IDropReceiver
     {
         if(cardInSlot != null) return false;
 
-        if (card.baseCardRef.isUpgrade)
+        if (card.snapShotData.baseCard.isUpgrade)
         {
             return false;
         }
@@ -55,7 +55,7 @@ public class Shop_UpgradeSlot : MonoBehaviour, IDropReceiver
     {
         if (cardInSlot == null) return;
 
-        if(cardInSlot.baseCardRef.upgradedVersion == null)
+        if(cardInSlot.snapShotData.baseCard.upgradedVersion == null)
         {
             Debug.Log("No Upgrade Version Yet!");
             return;
@@ -68,7 +68,10 @@ public class Shop_UpgradeSlot : MonoBehaviour, IDropReceiver
         }
 
         GameManager.Instance.UiManager.UpdateGoldAmout();
-        _cu.ReceiveNewCard(cardInSlot.baseCardRef.upgradedVersion);
+        CardSnapShot snapShot = cardInSlot.snapShotData;
+        snapShot.baseCard = cardInSlot.snapShotData.baseCard.upgradedVersion;
+
+        _cu.ReceiveNewCard(snapShot);
         Destroy(cardInSlot.gameObject);
     }
 }

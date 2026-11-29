@@ -75,10 +75,9 @@ public class TrashBinManager : MonoBehaviour
         }
     }
 
-    public void Receive(Card card)
+    public void Receive(CardSnapShot card)
     {
-        //GameObject _card = Instantiate(cardPrefabs[card.cardType], cardContainer.transform);
-        GameObject _card = _gm.ObjectPooling.Spawn(cardPrefabs[card.cardType], cardContainer.transform.position ,quaternion.identity , cardContainer.transform);
+        GameObject _card = _gm.ObjectPooling.Spawn(cardPrefabs[card.baseCard.cardType], cardContainer.transform.position ,quaternion.identity , cardContainer.transform);
         _card.transform.localScale = Vector2.one * cardScale;
 
         if (_card.TryGetComponent(out CardCardGame_Base cardBase))
@@ -91,13 +90,13 @@ public class TrashBinManager : MonoBehaviour
 
     }
 
-    public Card Remove(CardCardGame_Base card)
+    public CardSnapShot Remove(CardCardGame_Base card)
     {
         discardPile.Remove(card);
         discordPileEvents.Remove(card.gameObject.GetComponent<CardCanvas_Event>());
 
-        Destroy(card.gameObject);
-        return card.baseCardRef;
+        _gm.ObjectPooling.Return(card.gameObject);
+        return card.snapShotData;
     }
 
     public void SwitchDiscardPilePanelState()

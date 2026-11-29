@@ -47,7 +47,7 @@ public class Recipe : ScriptableObject
 
         foreach (var ing in ingredients)
         {
-            if (ing.baseCard is Card_Ingredient ingCard)
+            if (ing.baseSnapShot.baseCard is Card_Ingredient ingCard)
             {
                 if (specificIngPool.ContainsKey(ingCard.ingredientVariable.ingredientId))
                 {

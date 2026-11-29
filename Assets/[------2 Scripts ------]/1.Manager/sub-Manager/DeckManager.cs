@@ -1,12 +1,14 @@
+using System;
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class DeckManager : MonoBehaviour
 {
     GameManager _gm;
     [field:SerializeField] public List<Card> starterDeck {get;private set;}
-    [field:SerializeField] public List<Card> deckLists {get; private set;}
-    private List<Card> _deck;
+    [field:SerializeField] public List<CardSnapShot> deckLists {get; private set;}
+    private List<CardSnapShot> _deck;
 
     public void Init(GameManager gm)
     {
@@ -16,22 +18,46 @@ public class DeckManager : MonoBehaviour
 
     public void Reset()
     {
-        deckLists = new List<Card>(starterDeck);
+        deckLists = new List<CardSnapShot>();
+
+        foreach(var card in starterDeck)
+        {
+            TurnCardInToSnapShot(card);
+        }
+    }
+
+    private void TurnCardInToSnapShot(Card card)
+    {
+        CardSnapShot nCard = new CardSnapShot
+        {
+            snapShotID = Guid.NewGuid().ToString("N"),
+            baseCard = card,
+            extraEffect = new List<Effect>(),
+            extraPoint = 0,
+        };
+
+        deckLists.Add(nCard);
     }
 
     public void TurnDeckListActiveDeck()
     {
-        _deck = new List<Card>(deckLists);
+        _deck = new List<CardSnapShot>(deckLists);
         Shuffle();
     }
 
     public void AddCardToDeckList(Card card)
     {
+        TurnCardInToSnapShot(card);
+        TurnDeckListActiveDeck();
+    }
+
+    public void AddCardToDeckList(CardSnapShot card)
+    {
         deckLists.Add(card);
         TurnDeckListActiveDeck();
     }
 
-    public void RemoveCardFromDeckList(Card card)
+    public void RemoveCardFromDeckList(CardSnapShot card)
     {
         if(deckLists.Contains(card))
         {
@@ -44,7 +70,7 @@ public class DeckManager : MonoBehaviour
     /// if onTop = true card will place on top of deck, 
     /// if onTop = false it will place under the bottom of deck
     /// </summary>
-    public void Receive(Card card, bool onTop = true)
+    public void Receive(CardSnapShot card, bool onTop = true)
     {
         if (onTop)
         {
@@ -56,7 +82,7 @@ public class DeckManager : MonoBehaviour
         }
     }
 
-    public void Replace(Card replacedCard , Card card)
+    public void Replace(CardSnapShot replacedCard , CardSnapShot card)
     {
         if(!deckLists.Contains(replacedCard))
         return;
@@ -75,12 +101,6 @@ public class DeckManager : MonoBehaviour
         }
     }
 
-
-    [ContextMenu("Draw Card")]
-    public void TestDraw()
-    {
-        DrawCard(1);
-    }
 
     public void DrawCard(int amout)
     {
@@ -116,13 +136,22 @@ public class DeckManager : MonoBehaviour
 
     public void RecycleDeck()
     {
-        var tcm = _gm.TrashBinManager;
+        var tbm = _gm.TrashBinManager;
 
-        while (tcm.discardPile.Count > 0)
+        while (tbm.discardPile.Count > 0)
         {
-            Receive(tcm.Remove(tcm.discardPile[0]));
+            Receive(tbm.Remove(tbm.discardPile[0]));
         }
 
         Shuffle();
     }
+}
+
+[System.Serializable]
+public struct CardSnapShot
+{
+    public string snapShotID;
+    public Card baseCard;
+    public int extraPoint;
+    public List<Effect> extraEffect;
 }

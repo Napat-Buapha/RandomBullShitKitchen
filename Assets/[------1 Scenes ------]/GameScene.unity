@@ -1028,7 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84729572e4c781749a98820297193257, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
-  <deckLists>k__BackingField:
+  <starterDeck>k__BackingField:
   - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
   - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
   - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
@@ -1043,6 +1043,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0fa79d4ba9ae06348adcbb9cd8b01b7a, type: 2}
   - {fileID: 11400000, guid: cf6ed8d5fde7f2242a8624e452335121, type: 2}
   - {fileID: 11400000, guid: ff6bfe14c04a5ca4b930ab858f1e36c7, type: 2}
+  <deckLists>k__BackingField: []
 --- !u!1 &228560854
 GameObject:
   m_ObjectHideFlags: 0

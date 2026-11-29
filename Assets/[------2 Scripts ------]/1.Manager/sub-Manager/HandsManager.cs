@@ -137,11 +137,11 @@ public class HandsManager : MonoBehaviour
     }
     #endregion
     #region Hand Public Method
-    public void AddedCard(Card card)
+    public void AddedCard(CardSnapShot card)
     {
         // อย่าลืมเปลี่ยนไปใช้ Pool 
         //GameObject card_ = Instantiate(cardPrefabs[card.cardType], hand.transform.position, quaternion.identity, hand.transform);
-        var card_ = _gm.ObjectPooling.Spawn(cardPrefabs[card.cardType].gameObject,hand.transform.position, Quaternion.identity, hand);
+        var card_ = _gm.ObjectPooling.Spawn(cardPrefabs[card.baseCard.cardType].gameObject,hand.transform.position, Quaternion.identity, hand);
 
         var cardComponent = card_.GetComponent<CardCardGame_Base>();
 
@@ -173,9 +173,9 @@ public class HandsManager : MonoBehaviour
         cardsInHand.Remove(card);
 
         if (IsSendToTrash)
-            GameManager.Instance.TrashBinManager.Receive(card.baseCardRef);
-        // อย่าลืมเปลี่ยนไปใช้ Pool 
-        Destroy(card.gameObject);
+            GameManager.Instance.TrashBinManager.Receive(card.snapShotData);
+            
+        _gm.ObjectPooling.Return(card.gameObject);
     }
 
     public void CardSelect(CardCardGame_Base card)
