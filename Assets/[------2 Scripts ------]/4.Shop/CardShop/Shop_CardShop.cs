@@ -110,6 +110,25 @@ public class Shop_CardShop : MonoBehaviour
         //อย่าลืมเปลี่ยนเป็นส่งกลับ pool
         Destroy(card.gameObject);
     }
+
+    public void RerollCard(int i)
+    {
+        RemoveCard(cardInShop[i]);
+        cardSlots[i].Init(this);
+        Card spawnedCard = SpawnCards(WeightedRandom(cardPool), cardSlots[i]);
+        cardSlots[i].SetPriceTag(spawnedCard.cardPirce);
+    }
+
+    public void RerollAllCard()
+    {
+        ClearShop();
+        foreach (var cardSlot in cardSlots)
+        {
+            cardSlot.Init(this);
+            Card spawnedCard = SpawnCards(WeightedRandom(cardPool), cardSlot);
+            cardSlot.SetPriceTag(spawnedCard.cardPirce);
+        }
+    }
 }
 
 [System.Serializable]
