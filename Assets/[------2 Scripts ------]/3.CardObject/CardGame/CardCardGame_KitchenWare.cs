@@ -48,9 +48,14 @@ public class CardCardGame_KitchenWare : CardCardGame_Base , IPointerInteractAble
         OnClickEvent.Invoke(this);
     }
 
-    public void OnPointerOver()
+    public void OnMouseEnter()
     {
-        
+        OnHoverEvent.Invoke(this);
+    }
+
+    public void OnMouseExit()
+    {
+        OnUnHoverEvent.Invoke(this);
     }
 
 public void OnHold()

@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
         CardHolding,
         SelectingHand,
         SelectingBin,
+        Waiting,
     }
 
     [Header("Level Loop")]
@@ -127,6 +128,8 @@ public class GameManager : MonoBehaviour
         ScoreManager.SetUpTargetScore((int)QuestManager.CalculateLevelTargetScore
         (QuestManager.baseTargetScore, currentLevel, QuestManager.scoreIncreaseRate));
         UiManager.UpdateLevelText(currentLevel);
+
+        UiManager.EnablePopUp("Start");
     }
 
     public void SetUpFirstLevel()
@@ -134,6 +137,8 @@ public class GameManager : MonoBehaviour
         currentLevel = 1;
         ScoreManager.SetUpTargetScore(QuestManager.baseTargetScore);
         UiManager.UpdateLevelText(currentLevel);
+        
+        UiManager.EnablePopUp("Start");
     }
 
     private void ClearScene()

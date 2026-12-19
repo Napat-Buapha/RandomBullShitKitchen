@@ -22,6 +22,7 @@ public class TurnManager : MonoBehaviour
     {
         _gm.HandsManager.DiscardHand();
         StartNewTurn();
+
     }
 
     public void StartNewTurn()
@@ -37,6 +38,12 @@ public class TurnManager : MonoBehaviour
 
         _gm.DeckManager.DrawCard(startingHand);
         _gm.ResourceManager.RestoreTimePoint();
+
+        if(currentTurn > 1)
+        {
+            _gm.UiManager.EnablePopUp("NextRound");
+        }
+        
     }
     
     void UpdateTurnText()

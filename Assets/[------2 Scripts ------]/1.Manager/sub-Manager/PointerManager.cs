@@ -27,8 +27,6 @@ public class PointerManager : MonoBehaviour
         {
             PointerRelease(CreateRaycast());
         }
-
-        PointerOver(CreateRaycast());
     }
 
     #region Pointer Event Method
@@ -53,16 +51,6 @@ public class PointerManager : MonoBehaviour
         if (clickedObject.TryGetComponent(out IPointerInteractAble interactAble))
         {
             interactAble.OnClick();
-        }
-    }
-
-    void PointerOver(Collider2D mouseOverObject)
-    {
-        if (mouseOverObject == null) return;
-
-        if (mouseOverObject.TryGetComponent(out IPointerInteractAble interactAble))
-        {
-            interactAble.OnPointerOver();
         }
     }
 

@@ -8,7 +8,10 @@ public class CardCardGame_Base : MonoBehaviour
 {
     public CardData cardData { get; private set; }
     public CardSnapShot snapShotData { get; private set; }
+
     public UnityEvent<CardCardGame_Base> OnClickEvent { get; private set; }
+    public UnityEvent<CardCardGame_Base> OnHoverEvent { get; private set; }
+    public UnityEvent<CardCardGame_Base> OnUnHoverEvent { get; private set; }
     protected Collider2D _col;
     [Header("Visual")]
     [SerializeField] TMP_Text cardNameT;
@@ -20,6 +23,9 @@ public class CardCardGame_Base : MonoBehaviour
     public virtual void Init(CardSnapShot card)
     {
         OnClickEvent = new UnityEvent<CardCardGame_Base>();
+        OnHoverEvent = new UnityEvent<CardCardGame_Base>();
+        OnUnHoverEvent = new UnityEvent<CardCardGame_Base>();
+
         _col = GetComponent<Collider2D>();
         
         OnDeSelect();

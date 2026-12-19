@@ -69,10 +69,6 @@ public class CardCardGame_Menu : CardCardGame_Base , IPointerInteractAble
         
     }
 
-    public void OnPointerOver()
-    {
-        
-    }
 
     public void OnHold()
     {

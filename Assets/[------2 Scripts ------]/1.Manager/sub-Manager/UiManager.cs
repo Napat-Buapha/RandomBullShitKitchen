@@ -1,9 +1,15 @@
+using System.Collections.Generic;
+using Microsoft.Unity.VisualStudio.Editor;
 using TMPro;
 using UnityEngine;
 
 public class UiManager : MonoBehaviour
 {
     GameManager _gm;
+
+    [field:Header("PopUp List")]
+    [field:SerializeField] public Dictionary<string,CanvasGroup> popUpDictionary {get; private set;}
+
 
     [field:Header("Text List")]
     [field:SerializeField] public TMP_Text levelT {get; private set;}
@@ -91,5 +97,16 @@ public class UiManager : MonoBehaviour
         cardGameCanvasGroup.alpha = 1;
         cardGameCanvasGroup.blocksRaycasts = true;
     }
+
+    public void EnablePopUp(string popUpKey)
+    {
+        if(!popUpDictionary.ContainsKey(popUpKey)) return;
+
+        var p = popUpDictionary[popUpKey];
+        p.gameObject.SetActive(true);
+
+        p.gameObject.GetComponent<PopUp>().Enable();
+    }
+    
 }
 
