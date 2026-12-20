@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     public DeckManager DeckManager => deckManager;
     [SerializeField] private HandsManager handsManager;
     public HandsManager HandsManager => handsManager;
+    [SerializeField] private HandsVisualManager handsVisualManager;
+    public HandsVisualManager HandsVisualManager => handsVisualManager;
     [SerializeField] private PointerManager pointerManager;
     public PointerManager PointerManager => pointerManager;
     [SerializeField] private QuestManager questManager;

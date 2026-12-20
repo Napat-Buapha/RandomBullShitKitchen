@@ -233,7 +233,10 @@ public class HandsManager : MonoBehaviour
         cardsInHand.Remove(card);
 
         if (IsSendToTrash)
-            GameManager.Instance.TrashBinManager.Receive(card.snapShotData);
+        {
+            _gm.HandsVisualManager.PlayDisCardAnim();
+            _gm.TrashBinManager.Receive(card.snapShotData);
+        }
 
         _gm.ObjectPooling.Return(card.gameObject);
     }
