@@ -723,6 +723,7 @@ GameObject:
   - component: {fileID: 100210294}
   - component: {fileID: 100210293}
   - component: {fileID: 100210292}
+  - component: {fileID: 100210296}
   m_Layer: 0
   m_Name: Conclude Canvas
   m_TagString: Untagged
@@ -816,6 +817,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &100210296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100210291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 922040bd40e34914597c9e2d852dfa54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplayDebug
+  inputActionAsset: {fileID: -944628639613478452, guid: 5ba4c517278afa942b452873b18ffe72, type: 3}
+  spawnedLogObjects: []
+  content: {fileID: 368391331}
+  displayObj: {fileID: 1754842985}
+  debugPrefab: {fileID: 2933727230211328384, guid: 29e86c1b974e4b548979047ecc7bae98, type: 3}
+  scrollRect: {fileID: 964423858}
+  activepanel: 0
 --- !u!1 &111850992
 GameObject:
   m_ObjectHideFlags: 0
@@ -5307,57 +5327,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867b2d9d963ceaa46ad284e07be2664e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shop_CardSlot
---- !u!1 &990595601
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 990595602}
-  - component: {fileID: 990595603}
-  m_Layer: 0
-  m_Name: DisplayDebug
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &990595602
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990595601}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1297529181}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &990595603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990595601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 922040bd40e34914597c9e2d852dfa54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DisplayDebug
-  inputActionAsset: {fileID: -944628639613478452, guid: 5ba4c517278afa942b452873b18ffe72, type: 3}
-  spawnedLogObjects: []
-  content: {fileID: 368391331}
-  displayObj: {fileID: 1754842985}
-  debugPrefab: {fileID: 2933727230211328384, guid: 29e86c1b974e4b548979047ecc7bae98, type: 3}
-  scrollRect: {fileID: 964423858}
-  activepanel: 0
 --- !u!1 &1031861921
 GameObject:
   m_ObjectHideFlags: 0
@@ -6810,7 +6779,6 @@ Transform:
   - {fileID: 2115852307}
   - {fileID: 1433072287}
   - {fileID: 493995197}
-  - {fileID: 990595602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1311509222
@@ -7811,7 +7779,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1096165528}
   m_HandleRect: {fileID: 1096165527}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
