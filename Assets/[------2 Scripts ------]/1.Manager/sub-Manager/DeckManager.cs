@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -6,8 +7,8 @@ using UnityEngine;
 public class DeckManager : MonoBehaviour
 {
     GameManager _gm;
-    [field:SerializeField] public List<Card> starterDeck {get;private set;}
-    [field:SerializeField] public List<CardSnapShot> deckLists {get; private set;}
+    [field: SerializeField] public List<Card> starterDeck { get; private set; }
+    [field: SerializeField] public List<CardSnapShot> deckLists { get; private set; }
     private List<CardSnapShot> _deck;
 
     public void Init(GameManager gm)
@@ -20,7 +21,7 @@ public class DeckManager : MonoBehaviour
     {
         deckLists = new List<CardSnapShot>();
 
-        foreach(var card in starterDeck)
+        foreach (var card in starterDeck)
         {
             TurnCardInToSnapShot(card);
         }
@@ -59,7 +60,7 @@ public class DeckManager : MonoBehaviour
 
     public void RemoveCardFromDeckList(CardSnapShot card)
     {
-        if(deckLists.Contains(card))
+        if (deckLists.Contains(card))
         {
             deckLists.Remove(card);
         }
@@ -82,10 +83,10 @@ public class DeckManager : MonoBehaviour
         }
     }
 
-    public void Replace(CardSnapShot replacedCard , CardSnapShot card)
+    public void Replace(CardSnapShot replacedCard, CardSnapShot card)
     {
-        if(!deckLists.Contains(replacedCard))
-        return;
+        if (!deckLists.Contains(replacedCard))
+            return;
 
         deckLists.Remove(replacedCard);
         Receive(card);
@@ -104,25 +105,33 @@ public class DeckManager : MonoBehaviour
 
     public void DrawCard(int amout)
     {
-        for (int i = 0; i < amout; i++)
+        StartCoroutine(DelayDraw(amout));
+
+        IEnumerator DelayDraw(int amout)
         {
-            if (_deck.Count > 0)
+            for (int i = 0; i < amout; i++)
             {
-                Draw();
-            }
-            else
-            {
-                RecycleDeck();
-                Draw();
+                yield return new WaitForSeconds(0.1f);
+
+                if (_deck.Count > 0)
+                {
+                    Draw();
+                }
+                else
+                {
+                    RecycleDeck();
+                    Draw();
+                }
             }
         }
     }
 
+
     private void Draw()
     {
-        if(_deck.Count == 0) return;
+        if (_deck.Count == 0) return;
 
-        if(_deck.Count == 1)
+        if (_deck.Count == 1)
         {
             _gm.HandsManager.AddedCard(_deck[0]);
             _deck.RemoveAt(0);

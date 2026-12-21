@@ -36,8 +36,14 @@ public class CardCardGame_Base : MonoBehaviour
 
     void OnDisable()
     {
-        if(OnClickEvent == null) return;
-        OnClickEvent.RemoveAllListeners();   
+        RemoveAllListerner();
+    }
+
+    public void RemoveAllListerner()
+    {
+        OnClickEvent?.RemoveAllListeners();  
+        OnHoverEvent?.RemoveAllListeners();  
+        OnUnHoverEvent?.RemoveAllListeners();
     }
 
     protected virtual void RecordCardData(CardSnapShot card)

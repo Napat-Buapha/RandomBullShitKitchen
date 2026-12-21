@@ -71,6 +71,7 @@ public class GameManager : MonoBehaviour
         pointerManager.Init(this);
         deckManager.Init(this);
         trashBinManager.Init(this);
+        handsVisualManager.Init(this);
         handsManager.Init(this);
         resourceManager.Init(this);
         turnManager.Init(this);
