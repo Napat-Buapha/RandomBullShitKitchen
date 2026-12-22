@@ -22,7 +22,7 @@ MonoBehaviour:
   <cardPirce>k__BackingField: 15
   <isUpgrade>k__BackingField: 1
   <upgradedVersion>k__BackingField: {fileID: 0}
-  <kitchenWare_Variable>k__BackingField:
+  <kitchenWareVariable>k__BackingField:
     <ingredientSlot>k__BackingField: 4
     <kitchenWareActiveSprite>k__BackingField: {fileID: 21300000, guid: 5871f0ece60f3394b8446fea8644943c, type: 3}
     <recipeList>k__BackingField:

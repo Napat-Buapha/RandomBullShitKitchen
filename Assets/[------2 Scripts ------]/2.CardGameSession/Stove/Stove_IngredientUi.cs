@@ -12,13 +12,13 @@ public class Stove_IngredientUi : MonoBehaviour
     [SerializeField] Stove_IngredientSlot[] slots;
 
 
-    public void EnableIngredientUI(CardCardGame_KitchenWare kitchenWare)
+    public void EnableIngredientUI(Card_KitchenWare kitchenWare)
     {
         gameObject.SetActive(true);
         SpawnIngredientSlotDisplayer(kitchenWare.kitchenWareVariable.ingredientSlot);
     }
 
-    public void DisableIngredientUI()
+    /*public void DisableIngredientUI()
     {
         if(slots != null)
         {
@@ -28,6 +28,14 @@ public class Stove_IngredientUi : MonoBehaviour
             }
         }
         gameObject.SetActive(false);
+    }*/
+
+    public void ClearIngredientSlots()
+    {
+        foreach(var slot in slots)
+        {
+            slot.ClearSprite();
+        }
     }
 
     void SpawnIngredientSlotDisplayer(int ingredientSlotAmout)

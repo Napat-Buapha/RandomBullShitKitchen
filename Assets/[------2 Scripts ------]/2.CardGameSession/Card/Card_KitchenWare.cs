@@ -5,7 +5,7 @@ using UnityEngine;
 public class Card_KitchenWare : Card
 {
     [field: Header("[KitchenWare] Card Data Customization")]
-    [field: SerializeField] public KitchenWare_Variable kitchenWare_Variable { get; private set; }
+    [field: SerializeField] public KitchenWare_Variable kitchenWareVariable { get; private set; }
     
 }
 

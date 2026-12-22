@@ -9,11 +9,16 @@ public class Stove_IngredientSlot : MonoBehaviour
 
     void OnEnable()
     {
-        ingredintSpriteI.sprite = null;
+        ClearSprite();
     }
 
     public void SetupSprite(Sprite ingredientSprite)
     {
         ingredintSpriteI.sprite = ingredientSprite;
+    }
+
+    public void ClearSprite()
+    {
+        ingredintSpriteI.sprite = null;
     }
 }

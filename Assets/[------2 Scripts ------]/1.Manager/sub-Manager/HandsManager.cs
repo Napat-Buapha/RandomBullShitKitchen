@@ -17,7 +17,6 @@ public class HandsManager : MonoBehaviour
     // Card Selecting //
     public List<CardCardGame_Base> cardsInHand { get; private set; }
     List<CardCardGame_Ingredient> currentSelectingIngredient;
-    CardCardGame_KitchenWare currentSeletingKitchenWare;
 
     public CardCardGame_Base holdingCard { get; private set; }
     public CardCardGame_Base hoveringCard { get; private set; }
@@ -127,7 +126,7 @@ public class HandsManager : MonoBehaviour
 
         if (IsSendToTrash)
         {
-            _gm.HandsVisualManager.PlayDisCardAnim();
+            //_gm.HandsVisualManager.PlayDisCardAnim();
             _gm.TrashBinManager.Receive(card.snapShotData);
             
             //เรียก effect return ลอยเข้าถังขยะตรงนี้
@@ -147,11 +146,6 @@ public class HandsManager : MonoBehaviour
         {
             SelectIngredient(ingredientCard);
         }
-
-        if (card is CardCardGame_KitchenWare kitchenWareCard)
-        {
-            SelectKitchenWare(kitchenWareCard);
-        }
     }
     public void UnSelectAllCard()
     {
@@ -159,8 +153,6 @@ public class HandsManager : MonoBehaviour
         {
             UnSelectIngredient(currentSelectingIngredient[0]);
         }
-
-        UnselectKitchenWare();
     }
 
     public void SetHovering(CardCardGame_Base card)
@@ -176,8 +168,6 @@ public class HandsManager : MonoBehaviour
     #region IngredientCardEvent
     public void SelectIngredient(CardCardGame_Ingredient ingredient)
     {
-        if (currentSeletingKitchenWare != null) UnselectKitchenWare();
-
         if (currentSelectingIngredient.Contains(ingredient))
         {
             UnSelectIngredient(ingredient);
@@ -217,41 +207,15 @@ public class HandsManager : MonoBehaviour
         }
     }
     #endregion
-    #region KitchenWareCardEvent
-    public void SelectKitchenWare(CardCardGame_KitchenWare kitchenWare)
-    {
-        if (currentSeletingKitchenWare == kitchenWare)
-        {
-            UnselectKitchenWare();
-            return;
-        }
-
-        UnSelectAllCard();
-        currentSeletingKitchenWare = kitchenWare;
-        kitchenWare.OnSelect();
-
-        GameManager.Instance.SceneManager.EnableAllPlaceButton();
-    }
-
-    public void UnselectKitchenWare()
-    {
-        if (currentSeletingKitchenWare == null) return;
-
-        currentSeletingKitchenWare.OnDeSelect();
-        currentSeletingKitchenWare = null;
-
-        GameManager.Instance.SceneManager.DisableAllPlaceButton();
-    }
 
     public void PlaceKitchenWareOnStove(Stove targetStove)
     {
-        targetStove.PlaceKitchenWare(currentSeletingKitchenWare);
+        /*targetStove.PlaceKitchenWare(currentSeletingKitchenWare);
         GameManager.Instance.SceneManager.DisableAllPlaceButton();
-        Discard(currentSeletingKitchenWare);
+        Discard(currentSeletingKitchenWare);*/
 
     }
 
-    #endregion
     
     #region CardSelectionStateEvent
     void SelectCardForEffect(CardCardGame_Base card)

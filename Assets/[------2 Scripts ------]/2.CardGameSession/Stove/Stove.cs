@@ -11,12 +11,12 @@ public class Stove : MonoBehaviour, IDropReceiver
 
     [Header("UI Ref")]
     //Base Card Data Ref
-    CardSnapShot _baseCardKitchenWareRef;
+    Card_KitchenWare _baseCardKitchenWareRef;
     public bool isOccupied { get; private set; } = false;
     [SerializeField] SpriteRenderer kitchenWareSpriteRenderer;
     [SerializeField] KitchenWare_Variable kitchenWareVariable;
 
-    IngredientCharacteristics[] ingredientSlots;
+    [SerializeField] IngredientCharacteristics[] ingredientSlots;
     [SerializeField] Stove_IngredientUi slotUi;
 
     [Header("UI")]
@@ -50,8 +50,6 @@ public class Stove : MonoBehaviour, IDropReceiver
             break;
         }
     }
-
-
 
     public void Init()
     {
@@ -95,12 +93,6 @@ public class Stove : MonoBehaviour, IDropReceiver
 
     private void EnableIndicator(CardCardGame_Base card)
     {
-        if (card is CardCardGame_KitchenWare && !isOccupied)
-        {
-            kitchenWareIndicator.enabled = true;
-            return;
-        }
-
         if (card is CardCardGame_Ingredient && isOccupied)
         {
             if (string.IsNullOrEmpty(ingredientSlots[ingredientSlots.Length - 1].ingredientName))
@@ -121,15 +113,11 @@ public class Stove : MonoBehaviour, IDropReceiver
         if (card is CardCardGame_Ingredient ingredientCard)
             return AddIngredient(ingredientCard);
 
-        if (card is CardCardGame_KitchenWare kitchenWareCard)
-            return PlaceKitchenWare(kitchenWareCard);
-
         return false;
     }
 
     private void ThrownInToTrashBin()
     {
-        GameManager.Instance.TrashBinManager.Receive(_baseCardKitchenWareRef);
         foreach (var ingredientCard in ingredientSlots)
         {
             GameManager.Instance.TrashBinManager.Receive(ingredientCard.baseSnapShot);
@@ -138,16 +126,13 @@ public class Stove : MonoBehaviour, IDropReceiver
 
     private void ResetStove()
     {
-        _baseCardKitchenWareRef = new CardSnapShot();
+        ingredientSlots = new IngredientCharacteristics[kitchenWareVariable.ingredientSlot];
 
-        isOccupied = false;
         SetAddButtonState(false);
         SetCookButtonState(false);
         SetPlaceButtonState(false);
-
-        kitchenWareSpriteRenderer.sprite = null;
-        slotUi.DisableIngredientUI();
         ResetBonusStats();
+        slotUi.ClearIngredientSlots();
         UpdateTotalTastePoint();
     }
 
@@ -159,16 +144,15 @@ public class Stove : MonoBehaviour, IDropReceiver
         bonusDivider = 1;
     }
 
-    public bool PlaceKitchenWare(CardCardGame_KitchenWare kitchenWare)
+    public bool PlaceKitchenWare(Card_KitchenWare kitchenWare)
     {
         if (isOccupied) return false;
 
-        _baseCardKitchenWareRef = kitchenWare.snapShotData;
+        _baseCardKitchenWareRef = kitchenWare;
         kitchenWareVariable = kitchenWare.kitchenWareVariable;
         ingredientSlots = new IngredientCharacteristics[kitchenWareVariable.ingredientSlot];
         kitchenWareSpriteRenderer.sprite = kitchenWareVariable.kitchenWareActiveSprite;
 
-        kitchenWare.ExecuteEffects(this);
         slotUi.EnableIngredientUI(kitchenWare);
         isOccupied = true;
         return true;
@@ -252,10 +236,6 @@ public class Stove : MonoBehaviour, IDropReceiver
         placeButton.SetActive(activeState);
     }
 
-    public void PlaceKitchenWareButton()
-    {
-        GameManager.Instance.HandsManager.PlaceKitchenWareOnStove(this);
-    }
 
     // Add ingredients
     public void SetAddButtonState(bool activeState)

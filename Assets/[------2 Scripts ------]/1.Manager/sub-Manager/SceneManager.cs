@@ -5,6 +5,7 @@ using UnityEngine;
 public class SceneManager : MonoBehaviour
 {
     GameManager _gm;
+    [field:SerializeField] public Card_KitchenWare kitchenWare {get; private set;}
 
     [Header("Stove Customizer")]
     [SerializeField] GameObject stovePrefab;
@@ -34,6 +35,8 @@ public class SceneManager : MonoBehaviour
             {
                 stoveComponent.Init();
                 _stoves.Add(stoveComponent);
+
+                stoveComponent.PlaceKitchenWare(kitchenWare);
             }
         }
     }

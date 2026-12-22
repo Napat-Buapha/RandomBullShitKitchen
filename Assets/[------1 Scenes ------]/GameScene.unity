@@ -239,8 +239,6 @@ MonoBehaviour:
   cardPrefabs:
   - key: 0
     value: {fileID: 1726462350038909342, guid: c095effe0e7fb164196f5132d432f317, type: 3}
-  - key: 1
-    value: {fileID: 2440374473075152384, guid: 42f4b0fae846b6f4dad3d24558267e05, type: 3}
   - key: 2
     value: {fileID: 3496299144239083615, guid: f0f7fc3ff60ee024bbb2335b3a0f11ec, type: 3}
   cardSlots:
@@ -257,7 +255,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4cad3d431619d1940802b179c3ccde73, type: 2}
   - {fileID: 11400000, guid: a0ce3cdff6cfc084ab668f2ab7f38aae, type: 2}
   - {fileID: 11400000, guid: 70b6240f5853f2443b7b9ddb32343953, type: 2}
-  - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
 --- !u!225 &4422304
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -730,7 +727,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &100210292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,9 +1046,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
   <starterDeck>k__BackingField:
-  - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
-  - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
-  - {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
   - {fileID: 11400000, guid: ada00db1239a0304e85cda5f378b9235, type: 2}
   - {fileID: 11400000, guid: ada00db1239a0304e85cda5f378b9235, type: 2}
   - {fileID: 11400000, guid: ada00db1239a0304e85cda5f378b9235, type: 2}
@@ -2869,17 +2863,11 @@ MonoBehaviour:
   - Pkey: Card_Ingredeint_Variant
     Pobj: {fileID: 730490669640188341, guid: d9b97eaafc5df084f88c8e341fbdac99, type: 3}
     Psize: 0
-  - Pkey: Card_KitchenWare_Variant
-    Pobj: {fileID: 513364834598387742, guid: 03396a7523d23a14f9d854a58b07049c, type: 3}
-    Psize: 0
   - Pkey: Card_Menu_Variant
     Pobj: {fileID: 6931732139107047885, guid: 4289f07c722de8a459c06a508e1b29f1, type: 3}
     Psize: 0
   - Pkey: Card_UI_Interact_Ingredient
     Pobj: {fileID: 1726462350038909342, guid: c095effe0e7fb164196f5132d432f317, type: 3}
-    Psize: 0
-  - Pkey: Card_UI_Interact_KitchenWare
-    Pobj: {fileID: 2440374473075152384, guid: 42f4b0fae846b6f4dad3d24558267e05, type: 3}
     Psize: 0
   - Pkey: Card_UI_Interact_Menu
     Pobj: {fileID: 3496299144239083615, guid: f0f7fc3ff60ee024bbb2335b3a0f11ec, type: 3}
@@ -2900,7 +2888,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &510750584
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3493,8 +3481,6 @@ MonoBehaviour:
   cardPrefabs:
   - key: 0
     value: {fileID: 1726462350038909342, guid: c095effe0e7fb164196f5132d432f317, type: 3}
-  - key: 1
-    value: {fileID: 2440374473075152384, guid: 42f4b0fae846b6f4dad3d24558267e05, type: 3}
   - key: 2
     value: {fileID: 3496299144239083615, guid: f0f7fc3ff60ee024bbb2335b3a0f11ec, type: 3}
   trashBinUiPanel: {fileID: 1723461870}
@@ -4473,6 +4459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9aa35e776980740a8377741db70bd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneManager
+  <kitchenWare>k__BackingField: {fileID: 11400000, guid: 2d9ce021dc2ab6f4b8f997471b5f8eb9, type: 2}
   stovePrefab: {fileID: 8319760270041756405, guid: 1fcc06d8027b2c24db399f5e6b24e93b, type: 3}
   startStoveCount: 1
   stovePos:
@@ -7492,7 +7479,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!225 &1382961633
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9059,8 +9046,6 @@ MonoBehaviour:
   cardPrefabs:
   - key: 0
     value: {fileID: 3878445297474667258, guid: 21bf9f4b71a0530408e5784511389255, type: 3}
-  - key: 1
-    value: {fileID: 4381036589858922048, guid: b663a0f2f7206464fa45b132711aad76, type: 3}
   - key: 2
     value: {fileID: 1443201635818697460, guid: acad986a352180e488bf6b1dcefb1092, type: 3}
   randomSelectAmout: 5
