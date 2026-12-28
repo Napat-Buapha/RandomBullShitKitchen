@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: M024_Egg Salad
   m_EditorClassIdentifier: Assembly-CSharp::Card_Menu
   <cardName>k__BackingField: Egg Salad
-  <cardDescription>k__BackingField: 
+  <cardDescription>k__BackingField: "\u0E40\u0E23\u0E34\u0E48\u0E21 Turn \u0E16\u0E31\u0E14\u0E44\u0E1B  Cost +2   "
   <cardImage>k__BackingField: {fileID: -1134254057, guid: 150b9cc9f9571af4eb3e07feb2029199, type: 3}
   <cardType>k__BackingField: 2
   <effects>k__BackingField: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: M023_ Cucumber Salad
   m_EditorClassIdentifier: Assembly-CSharp::Card_Menu
   <cardName>k__BackingField: Cucumber Salad
-  <cardDescription>k__BackingField: 
+  <cardDescription>k__BackingField: "+5 \u0E41\u0E15\u0E49\u0E21\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E4C\u0E14\u0E2D\u0E32\u0E2B\u0E32\u0E23\u0E17\u0E38\u0E01\u0E43\u0E1A"
   <cardImage>k__BackingField: {fileID: -263569422, guid: 150b9cc9f9571af4eb3e07feb2029199, type: 3}
   <cardType>k__BackingField: 2
   <effects>k__BackingField: []

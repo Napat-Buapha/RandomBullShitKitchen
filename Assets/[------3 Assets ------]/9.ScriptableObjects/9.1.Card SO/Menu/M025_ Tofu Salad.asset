@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: M025_ Tofu Salad
   m_EditorClassIdentifier: Assembly-CSharp::Card_Menu
   <cardName>k__BackingField: Tofu Salad
-  <cardDescription>k__BackingField: 
+  <cardDescription>k__BackingField: "\u0E40\u0E25\u0E37\u0E2D\u0E01 copy \u0E01\u0E32\u0E23\u0E4C\u0E14\u0E2D\u0E32\u0E2B\u0E32\u0E23\u0E43\u0E19\u0E21\u0E37\u0E2D 1 \u0E43\u0E1A"
   <cardImage>k__BackingField: {fileID: -295877024, guid: 150b9cc9f9571af4eb3e07feb2029199, type: 3}
   <cardType>k__BackingField: 2
   <effects>k__BackingField: []

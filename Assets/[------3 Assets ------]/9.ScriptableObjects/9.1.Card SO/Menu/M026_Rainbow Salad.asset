@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: M026_Rainbow Salad
   m_EditorClassIdentifier: Assembly-CSharp::Card_Menu
   <cardName>k__BackingField: Rainbow Salad
-  <cardDescription>k__BackingField: 
+  <cardDescription>k__BackingField: " \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E23\u0E34\u0E48\u0E21 Turn \u0E16\u0E31\u0E14\u0E44\u0E1B Vegetable \u0E43\u0E1A\u0E41\u0E23\u0E01 cost \u0E40\u0E1B\u0E47\u0E19 0 "
   <cardImage>k__BackingField: {fileID: 4211331986295202936, guid: ccf5805029a3a234b804c0f5b59e03e8, type: 3}
   <cardType>k__BackingField: 2
   <effects>k__BackingField: []
