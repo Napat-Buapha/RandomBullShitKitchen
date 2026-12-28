@@ -3,13 +3,21 @@ using UnityEngine;
 using Unity.Mathematics;
 using UnityEngine.Rendering;
 using UnityEngine.InputSystem;
+using System.Collections;
+using System;
 
 public class HandsVisualManager : MonoBehaviour
 {
     GameManager _gm;
+
     [Header("Discarded Effect")]
-    [SerializeField] GameObject prefabCard;
+    //[SerializeField] Dictionary<CardType,GameObject> prefabCard = new Dictionary<CardType, GameObject>();
     [SerializeField] GameObject panelDiscard;
+    [SerializeField] float animDura;
+    [SerializeField] Transform treshbinTran;
+    //[SerializeField] AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    [SerializeField] float finalSize = 0.2f;
+    [SerializeField] float finalRotate = 0.3f;
 
     [Header("Card Fans Customizer")]
     [SerializeField] Transform hand; //จุดกึ่งกลางของ hand
@@ -30,13 +38,51 @@ public class HandsVisualManager : MonoBehaviour
     }
 
 #region Discarding Effect
-        public void PlayDisCardAnim()
+    public void PlayDisCardAnim(CardCardGame_Base reference, Action onComplete = null)
+    {
+        var obj = _gm.ObjectPooling.Spawn(
+        reference.gameObject,
+        reference.transform.position,
+        Quaternion.identity,
+        treshbinTran);
+
+        obj.transform.position = reference.transform.position;
+        obj.transform.localScale = reference.transform.localScale;
+
+        StartCoroutine(DiscardAnimPlay(obj, onComplete));
+    }
+
+    private IEnumerator DiscardAnimPlay(GameObject cardObj, Action onComplete)
+    {
+        Transform card = cardObj.transform;
+        Vector3 startPos = card.position;
+        Vector3 startScale = card.localScale;
+        Quaternion startRotate = card.rotation;
+        Vector3 endPos = treshbinTran.position;
+        Vector3 endScale = Vector3.one * finalSize;
+        Quaternion endQuar = new Quaternion(0,0,180,0);
+
+        yield return new WaitForEndOfFrame();
+
+        float t = 0f;
+        while (t < 1f)
         {
-            if (prefabCard.TryGetComponent<Animator>(out Animator animator))
-            {
-                animator.Play("C_MiniRotate");
-            }
+            if (cardObj == null) yield break;
+
+            t += Time.deltaTime / animDura;
+            float clamped = Mathf.Clamp01(t);
+
+            card.position = Vector3.LerpUnclamped(startPos, endPos, t);
+            card.localScale = Vector3.LerpUnclamped(startScale, endScale, t);
+            card.rotation = Quaternion.Lerp(startRotate, endQuar, t);
+            yield return null;
         }
+
+        onComplete?.Invoke();// แจ้งว่าการ์ดถึงกองทิ้งแล้ว
+
+        card.localScale = startScale;
+        _gm.ObjectPooling.Return(cardObj);
+}
 #endregion
 
     #region Card Fans Virtual Update

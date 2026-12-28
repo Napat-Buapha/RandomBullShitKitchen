@@ -126,7 +126,8 @@ public class HandsManager : MonoBehaviour
 
         if (IsSendToTrash)
         {
-            //_gm.HandsVisualManager.PlayDisCardAnim();
+            Debug.Log(card.name);
+            _gm.HandsVisualManager.PlayDisCardAnim(card);
             _gm.TrashBinManager.Receive(card.snapShotData);
             
             //เรียก effect return ลอยเข้าถังขยะตรงนี้
