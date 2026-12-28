@@ -12,10 +12,12 @@ public class HandsVisualManager : MonoBehaviour
 
     [Header("Discarded Effect")]
     //[SerializeField] Dictionary<CardType,GameObject> prefabCard = new Dictionary<CardType, GameObject>();
+    [SerializeField] AnimationCurve animCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    [SerializeField]AnimationCurve arcCurves = AnimationCurve.EaseInOut(0, 0, 1, 0);
     [SerializeField] GameObject panelDiscard;
     [SerializeField] float animDura;
     [SerializeField] Transform treshbinTran;
-    //[SerializeField] AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    [SerializeField] private float arcHeight = 1f;
     [SerializeField] float finalSize = 0.2f;
     [SerializeField] float finalRotate = 0.3f;
 
@@ -57,10 +59,10 @@ public class HandsVisualManager : MonoBehaviour
         Transform card = cardObj.transform;
         Vector3 startPos = card.position;
         Vector3 startScale = card.localScale;
-        Quaternion startRotate = card.rotation;
+        float startRotate = card.eulerAngles.z;
         Vector3 endPos = treshbinTran.position;
         Vector3 endScale = Vector3.one * finalSize;
-        Quaternion endQuar = new Quaternion(0,0,180,0);
+        float endQuar = 180f;
 
         yield return new WaitForEndOfFrame();
 
@@ -71,10 +73,15 @@ public class HandsVisualManager : MonoBehaviour
 
             t += Time.deltaTime / animDura;
             float clamped = Mathf.Clamp01(t);
+            float r = Mathf.LerpUnclamped(startRotate, endQuar, animCurve.Evaluate(clamped));
 
-            card.position = Vector3.LerpUnclamped(startPos, endPos, t);
-            card.localScale = Vector3.LerpUnclamped(startScale, endScale, t);
-            card.rotation = Quaternion.Lerp(startRotate, endQuar, t);
+            Vector3 pos = Vector3.LerpUnclamped(startPos, endPos, animCurve.Evaluate(clamped));
+
+            pos += Vector3.up *  (arcCurves.Evaluate(clamped) * arcHeight);
+
+            card.position = pos;
+            card.localScale = Vector3.LerpUnclamped(startScale, endScale, animCurve.Evaluate(clamped));
+            card.rotation = Quaternion.Euler(0f,0f,r);
             yield return null;
         }
 
