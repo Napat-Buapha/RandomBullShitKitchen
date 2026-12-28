@@ -5,7 +5,7 @@ using UnityEngine;
 public class Shop_CardSlot : MonoBehaviour
 {
     Shop_CardShop _shop;
-    public CardCardGame_Base CardInShop;
+    //public CardCardGame_Base CardInShop;
 
 
    [SerializeField] TMP_Text priceT;
