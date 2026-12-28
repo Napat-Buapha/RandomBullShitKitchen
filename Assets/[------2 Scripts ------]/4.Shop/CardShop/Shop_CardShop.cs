@@ -10,7 +10,6 @@ public class Shop_CardShop : MonoBehaviour
 {
     [SerializeField] Dictionary<CardType, GameObject> cardPrefabs;
     [SerializeField] List<Shop_CardSlot> cardSlots;
-    [SerializeField] List<CardCardGame_Base> cardInShop;
     [SerializeField] List<Card> cardList;
 
     public List<CardWeight> cardPool { get; private set; }
@@ -19,7 +18,6 @@ public class Shop_CardShop : MonoBehaviour
 
     public void Init()
     {
-        cardInShop = new List<CardCardGame_Base>();
         cardPool = new List<CardWeight>();
 
         SeUpPool();
@@ -85,7 +83,7 @@ public class Shop_CardShop : MonoBehaviour
             baseCard = card,
         };
         cardComponent.Init(snapShot);
-        cardInShop.Add(cardComponent);
+        cardSlot.CardInShop = cardComponent;
 
         var uiComponent = card_.GetComponent<CardCanvas_Event>();
         uiComponent.OnClickEvent.AddListener(cardSlot.Buy);
@@ -95,25 +93,16 @@ public class Shop_CardShop : MonoBehaviour
 
     public void ClearShop()
     {
-        while (cardInShop.Count > 0)
+        foreach(var slot in cardSlots)
         {
-            RemoveCard(cardInShop[0]);
+            slot.Clear();
         }
 
     }
 
-    public void RemoveCard(CardCardGame_Base card)
-    {
-        if (!cardInShop.Contains(card)) return;
-        cardInShop.Remove(card);
-
-        //อย่าลืมเปลี่ยนเป็นส่งกลับ pool
-        Destroy(card.gameObject);
-    }
-
     public void RerollCard(int i)
     {
-        RemoveCard(cardInShop[i]);
+        cardSlots[i].Clear();
         cardSlots[i].Init(this);
         Card spawnedCard = SpawnCards(WeightedRandom(cardPool), cardSlots[i]);
         cardSlots[i].SetPriceTag(spawnedCard.cardPirce);

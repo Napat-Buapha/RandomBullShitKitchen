@@ -5,7 +5,7 @@ using UnityEngine;
 public class Shop_CardSlot : MonoBehaviour
 {
     Shop_CardShop _shop;
-    //public CardCardGame_Base CardInShop;
+    public CardCardGame_Base CardInShop;
 
 
    [SerializeField] TMP_Text priceT;
@@ -15,6 +15,12 @@ public class Shop_CardSlot : MonoBehaviour
         _shop = shop;
     }
 
+    public void Clear()
+    {
+        GameManager.Instance.ObjectPooling.Return(CardInShop.gameObject);
+        CardInShop = null;
+    }
+
     public void Buy(CardCardGame_Base card)
     {
         if(!GameManager.Instance.ResourceManager.PayGold(card.snapShotData.baseCard.cardPirce))
@@ -22,7 +28,7 @@ public class Shop_CardSlot : MonoBehaviour
             return;
         }
 
-        _shop.RemoveCard(card);
+        Clear();
         SetSold();
         GameManager.Instance.DeckManager.AddCardToDeckList(card.snapShotData.baseCard);
         GameManager.Instance.UiManager.UpdateGoldAmout();

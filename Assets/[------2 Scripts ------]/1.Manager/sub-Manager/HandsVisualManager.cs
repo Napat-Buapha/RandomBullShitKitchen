@@ -42,11 +42,13 @@ public class HandsVisualManager : MonoBehaviour
 #region Discarding Effect
     public void PlayDisCardAnim(CardCardGame_Base reference, Action onComplete = null)
     {
-        var obj = _gm.ObjectPooling.Spawn(
+        GameObject obj = _gm.ObjectPooling.Spawn(
         reference.gameObject,
         reference.transform.position,
         Quaternion.identity,
         treshbinTran);
+
+        obj.GetComponent<CardCardGame_Base>().Init(reference.snapShotData);
 
         obj.transform.position = reference.transform.position;
         obj.transform.localScale = reference.transform.localScale;
